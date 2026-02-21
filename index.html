@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sailor Moon — The Hall of Shame</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@300;400;700&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #ff1a1a;
+    --yellow: #ffd700;
+    --dark: #0a0a0a;
+    --mid: #111;
+    --gray: #1a1a1a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--dark);
+    color: #fff;
+    font-family: 'Oswald', sans-serif;
+    overflow-x: hidden;
+    cursor: crosshair;
+  }
+
+  /* ====== HERO ====== */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse at center, #1a0000 0%, #000 70%);
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(255,0,0,0.03) 2px,
+      rgba(255,0,0,0.03) 4px
+    );
+    pointer-events: none;
+    animation: scanlines 8s linear infinite;
+  }
+
+  @keyframes scanlines {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 100px; }
+  }
+
+  .wanted-tape {
+    background: var(--yellow);
+    color: #000;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    padding: 0.4rem 3rem;
+    letter-spacing: 0.3em;
+    transform: rotate(-2deg);
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 20px rgba(255,215,0,0.4);
+    animation: wobble 3s ease-in-out infinite;
+  }
+
+  @keyframes wobble {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(1deg); }
+  }
+
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(4rem, 15vw, 12rem);
+    line-height: 0.9;
+    text-align: center;
+    color: var(--red);
+    text-shadow: 
+      4px 4px 0 #000,
+      8px 8px 0 #5c0000,
+      0 0 60px rgba(255,0,0,0.5);
+    animation: glitch 4s infinite;
+    position: relative;
+  }
+
+  @keyframes glitch {
+    0%, 90%, 100% { transform: translate(0); filter: none; }
+    91% { transform: translate(-3px, 1px); filter: hue-rotate(90deg); }
+    92% { transform: translate(3px, -1px); filter: hue-rotate(-90deg); }
+    93% { transform: translate(-1px, 2px); }
+    94% { transform: translate(1px, -2px); filter: none; }
+  }
+
+  .hero-sub {
+    font-family: 'Permanent Marker', cursive;
+    font-size: clamp(1.2rem, 3vw, 2rem);
+    color: var(--yellow);
+    text-align: center;
+    margin-top: 1rem;
+    opacity: 0.9;
+    animation: fadeIn 1s 0.5s both;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: #666;
+    animation: bounce 2s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  /* ====== STATS SECTION ====== */
+  .stats-section {
+    padding: 5rem 2rem;
+    background: var(--mid);
+    position: relative;
+  }
+
+  .section-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 6vw, 5rem);
+    text-align: center;
+    margin-bottom: 3rem;
+    color: #fff;
+    letter-spacing: 0.1em;
+  }
+
+  .section-label span {
+    color: var(--red);
+  }
+
+  .stats-grid {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .stat-card {
+    background: var(--gray);
+    border: 1px solid #222;
+    border-top: 3px solid var(--red);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s;
+  }
+
+  .stat-card:hover {
+    transform: translateY(-5px);
+  }
+
+  .stat-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent 60%, rgba(255,26,26,0.05));
+    pointer-events: none;
+  }
+
+  .stat-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    line-height: 1;
+    color: var(--red);
+    display: block;
+  }
+
+  .stat-value.zero {
+    color: var(--yellow);
+    animation: pulse-zero 1.5s ease-in-out infinite;
+    text-shadow: 0 0 30px rgba(255,215,0,0.6);
+  }
+
+  @keyframes pulse-zero {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+
+  .stat-label {
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    color: #888;
+    margin-top: 0.5rem;
+    text-transform: uppercase;
+  }
+
+  .stat-comment {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 0.85rem;
+    color: var(--yellow);
+    margin-top: 0.75rem;
+  }
+
+  /* ====== SCREENSHOT SECTION ====== */
+  .screenshot-section {
+    padding: 5rem 2rem;
+    background: var(--dark);
+    text-align: center;
+  }
+
+  .evidence-label {
+    display: inline-block;
+    background: var(--red);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.4em;
+    padding: 0.3rem 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .screenshot-frame {
+    display: inline-block;
+    position: relative;
+    border: 3px solid var(--red);
+    box-shadow: 0 0 0 8px #1a0000, 0 0 60px rgba(255,0,0,0.4);
+    max-width: 600px;
+    width: 100%;
+  }
+
+  .screenshot-frame img {
+    width: 100%;
+    display: block;
+    filter: contrast(1.1);
+  }
+
+  .screenshot-stamp {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-15deg);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2rem, 8vw, 5rem);
+    color: var(--red);
+    border: 6px solid var(--red);
+    padding: 0.3em 0.6em;
+    opacity: 0.85;
+    pointer-events: none;
+    white-space: nowrap;
+    text-shadow: 2px 2px 0 rgba(0,0,0,0.5);
+    animation: stampIn 0.4s 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+  }
+
+  @keyframes stampIn {
+    from { transform: translate(-50%, -50%) rotate(-15deg) scale(3); opacity: 0; }
+    to { transform: translate(-50%, -50%) rotate(-15deg) scale(1); opacity: 0.85; }
+  }
+
+  /* ====== ROAST CAROUSEL ====== */
+  .roast-section {
+    padding: 5rem 2rem;
+    background: var(--mid);
+    overflow: hidden;
+  }
+
+  .roast-ticker {
+    display: flex;
+    gap: 4rem;
+    animation: ticker 20s linear infinite;
+    white-space: nowrap;
+    margin-bottom: 3rem;
+  }
+
+  .roast-ticker span {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--yellow);
+    letter-spacing: 0.1em;
+    flex-shrink: 0;
+  }
+
+  .roast-ticker span::before {
+    content: '★ ';
+    color: var(--red);
+  }
+
+  @keyframes ticker {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .roast-cards {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .roast-card {
+    background: var(--dark);
+    border: 1px solid #1c1c1c;
+    border-left: 4px solid var(--red);
+    padding: 1.5rem;
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #ddd;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s, transform 0.6s;
+  }
+
+  .roast-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .roast-card:hover {
+    border-left-color: var(--yellow);
+    background: #0f0f0f;
+  }
+
+  .roast-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--red);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    opacity: 0.3;
+  }
+
+  /* ====== METER SECTION ====== */
+  .meter-section {
+    padding: 5rem 2rem;
+    background: var(--dark);
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .meter-section .section-label {
+    text-align: left;
+    margin-bottom: 2rem;
+  }
+
+  .meter-row {
+    margin-bottom: 2rem;
+  }
+
+  .meter-name {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.5rem;
+    color: #aaa;
+    text-transform: uppercase;
+  }
+
+  .meter-name span:last-child {
+    color: var(--yellow);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+  }
+
+  .meter-bar {
+    height: 8px;
+    background: #1c1c1c;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .meter-fill {
+    height: 100%;
+    border-radius: 4px;
+    width: 0;
+    transition: width 1.5s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  /* ====== FOOTER ====== */
+  .footer {
+    background: #000;
+    text-align: center;
+    padding: 3rem 2rem;
+    border-top: 1px solid #1a0000;
+  }
+
+  .footer-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.5rem, 4vw, 3rem);
+    color: #333;
+    letter-spacing: 0.2em;
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-sub {
+    font-family: 'Permanent Marker', cursive;
+    color: #444;
+    font-size: 0.9rem;
+  }
+
+  /* ====== PARTICLES ====== */
+  #particles {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    font-size: 1.5rem;
+    opacity: 0;
+    animation: fall linear forwards;
+  }
+
+  @keyframes fall {
+    0% { opacity: 1; transform: translateY(-20px) rotate(0deg); }
+    100% { opacity: 0; transform: translateY(100vh) rotate(360deg); }
+  }
+
+  /* ====== COUNTER ====== */
+  .big-counter {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: #000;
+    position: relative;
+  }
+
+  .counter-label {
+    font-family: 'Permanent Marker', cursive;
+    font-size: 1.2rem;
+    color: #666;
+    margin-bottom: 1rem;
+  }
+
+  .counter-display {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(6rem, 25vw, 18rem);
+    line-height: 0.85;
+    color: #fff;
+    position: relative;
+    display: inline-block;
+  }
+
+  .counter-display::after {
+    content: 'KILLS';
+    display: block;
+    font-size: 0.12em;
+    letter-spacing: 0.5em;
+    color: var(--red);
+    margin-top: -0.1em;
+  }
+
+  .shame-bar {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .shame-icon {
+    font-size: 2rem;
+    animation: shame-bounce 0.5s ease-in-out infinite;
+  }
+
+  .shame-icon:nth-child(1) { animation-delay: 0s; }
+  .shame-icon:nth-child(2) { animation-delay: 0.1s; }
+  .shame-icon:nth-child(3) { animation-delay: 0.2s; }
+  .shame-icon:nth-child(4) { animation-delay: 0.3s; }
+  .shame-icon:nth-child(5) { animation-delay: 0.4s; }
+
+  @keyframes shame-bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+
+  /* z-index fixes */
+  .hero, .stats-section, .screenshot-section, .roast-section, .meter-section, .footer, .big-counter {
+    position: relative;
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+
+<!-- Particles background -->
+<div id="particles"></div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="wanted-tape">⚠ OFFICIAL SHAME FILE ⚠</div>
+  <h1 class="hero-title">KIYAH<br>BOT</h1>
+  <p class="hero-sub">The most dangerous guy in the lobby...<br>for his own team 💀</p>
+  <div class="scroll-hint">▼ SCROLL FOR THE SHAME ▼</div>
+</section>
+
+<!-- ===== COUNTER ===== -->
+<section class="big-counter">
+  <div class="counter-label">Total kills this match:</div>
+  <div class="counter-display" id="mainCounter">0</div>
+  <div class="shame-bar">
+    <span class="shame-icon">😂</span>
+    <span class="shame-icon">💀</span>
+    <span class="shame-icon">🪦</span>
+    <span class="shame-icon">💀</span>
+    <span class="shame-icon">😂</span>
+  </div>
+</section>
+
+<!-- ===== STATS ===== -->
+<section class="stats-section">
+  <h2 class="section-label">THE <span>CRIMINAL</span> STATS</h2>
+  <div class="stats-grid">
+    <div class="stat-card">
+      <span class="stat-value zero">0</span>
+      <div class="stat-label">Kills</div>
+      <div class="stat-comment">Zero. Zilch. Nothing. Void.</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value" style="color:#ff6b6b">6</span>
+      <div class="stat-label">Deaths</div>
+      <div class="stat-comment">A generous point donor for the enemy</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value zero" style="font-size:5rem;">0</span>
+      <div class="stat-label">K/D Ratio</div>
+      <div class="stat-comment">Mathematically impossible 😭</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value" style="color:#888; font-size:3.5rem;">40</span>
+      <div class="stat-label">Total Score</div>
+      <div class="stat-comment">My dog could score more</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value" style="font-size:3rem;">5th</span>
+      <div class="stat-label">Team Position</div>
+      <div class="stat-comment">Dead last out of 5... classic</div>
+    </div>
+    <div class="stat-card">
+      <span class="stat-value zero">3 👍</span>
+      <div class="stat-label">Likes received</div>
+      <div class="stat-comment">For making it to the end?</div>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- ===== SCREENSHOT ===== -->
+<section class="screenshot-section">
+  <div class="evidence-label">EXHIBIT A — IRREFUTABLE EVIDENCE</div>
+  <div class="screenshot-frame">
+    <img src="/uploads/1000518400.png" alt="Hard proof of Kiyah's uselessness" onerror="this.style.display='none'; this.parentElement.style.background='#1a0000'; this.parentElement.style.minHeight='120px'; this.parentElement.innerHTML+='<div style=\'padding:2rem; font-family:Oswald; color:#ff1a1a; font-size:1.2rem; letter-spacing:0.1em;\'>📸 SCREENSHOT: 0/6/0</div>'">
+    <div class="screenshot-stamp">BOT</div>
+  </div>
+  <p style="margin-top:2rem; font-family:'Bebas Neue',sans-serif; font-size:clamp(1.5rem,4vw,2.5rem); color:#fff; letter-spacing:0.2em; text-shadow: 0 0 30px rgba(255,26,26,0.5);">THE FACTS SPEAK FOR THEMSELVES</p>
+  <p style="margin-top:0.5rem; color:#444; font-size:0.75rem; letter-spacing:0.2em;">EVIDENCE DATED AND ARCHIVED FOR ETERNITY</p>
+</section>
+
+<!-- ===== SKILL METERS ===== -->
+<section style="padding:5rem 2rem; background: var(--mid);">
+  <div style="max-width:700px; margin:0 auto;">
+    <h2 class="section-label" style="text-align:left;">TACTICAL <span>ANALYSIS</span></h2>
+
+    <div class="meter-row">
+      <div class="meter-name"><span>Aiming ability</span><span>2%</span></div>
+      <div class="meter-bar"><div class="meter-fill" style="width:2%; background: var(--red);"></div></div>
+    </div>
+    <div class="meter-row">
+      <div class="meter-name"><span>Survival instinct</span><span>5%</span></div>
+      <div class="meter-bar"><div class="meter-fill" style="width:5%; background: #ff4444;"></div></div>
+    </div>
+    <div class="meter-row">
+      <div class="meter-name"><span>Team usefulness</span><span>1%</span></div>
+      <div class="meter-bar"><div class="meter-fill" style="width:1%; background: #ff2222;"></div></div>
+    </div>
+    <div class="meter-row">
+      <div class="meter-name"><span>Generosity toward the enemy</span><span>100%</span></div>
+      <div class="meter-bar"><div class="meter-fill" style="width:100%; background: linear-gradient(90deg, var(--yellow), var(--red));"></div></div>
+    </div>
+    <div class="meter-row">
+      <div class="meter-name"><span>Talent for getting killed</span><span>99%</span></div>
+      <div class="meter-bar"><div class="meter-fill" style="width:99%; background: var(--yellow);"></div></div>
+    </div>
+    <div class="meter-row">
+      <div class="meter-name"><span>Ready excuse after the match</span><span>100%</span></div>
+      <div class="meter-bar"><div class="meter-fill" style="width:100%; background: #888;"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ROASTS ===== -->
+<section class="roast-section">
+  <div style="overflow:hidden; margin-bottom:3rem;">
+    <div class="roast-ticker" id="ticker">
+      <span>0 KILLS</span>
+      <span>ZERO FRAGS</span>
+      <span>THE SHAME</span>
+      <span>NO KILLS AT ALL</span>
+      <span>6 DEATHS</span>
+      <span>RANKED JUST TO DECORATE</span>
+      <span>MY KEYBOARD PLAYS BETTER</span>
+      <span>0 KILLS</span>
+      <span>ZERO FRAGS</span>
+      <span>THE SHAME</span>
+      <span>NO KILLS AT ALL</span>
+      <span>6 DEATHS</span>
+      <span>RANKED JUST TO DECORATE</span>
+      <span>MY KEYBOARD PLAYS BETTER</span>
+    </div>
+  </div>
+
+  <h2 class="section-label">THE BEST <span>EXCUSES</span></h2>
+
+  <div class="roast-cards">
+    <div class="roast-card">
+      <div class="roast-number">01</div>
+      "My internet was lagging" — you live 2 feet from the router bro 📶
+    </div>
+    <div class="roast-card">
+      <div class="roast-number">02</div>
+      "I was doing it on purpose for fun" — 6 deaths is a weird idea of fun 🪦
+    </div>
+    <div class="roast-card">
+      <div class="roast-number">03</div>
+      "The sun was in my eyes" — you're on a phone buddy ☀️📱
+    </div>
+    <div class="roast-card">
+      <div class="roast-number">04</div>
+      "I was warming up" — 6 deaths later… still warming up apparently 🔥
+    </div>
+    <div class="roast-card">
+      <div class="roast-number">05</div>
+      "I was exploring the map" — yeah mostly the respawn screen 🗺️
+    </div>
+    <div class="roast-card">
+      <div class="roast-number">06</div>
+      "My teammates didn't call info" — you didn't need info to shoot 🎯
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="footer-text">KIYAH BOT — MVP OF THE ENEMY TEAM</div>
+  <div class="footer-sub">This site was made with love… and a lot of second-hand shame.</div>
+  <div style="margin-top:2rem; font-size:2rem; letter-spacing:0.5rem;">💀 🪦 💀 🪦 💀</div>
+</footer>
+
+<script>
+  // Particles
+  const emojis = ['💀', '🎯', '❌', '🪦', '😂', '🔫'];
+  function spawnParticle() {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.top = '-2rem';
+    const dur = 4 + Math.random() * 6;
+    p.style.animation = `fall ${dur}s linear forwards`;
+    p.style.fontSize = (1 + Math.random()) + 'rem';
+    document.getElementById('particles').appendChild(p);
+    setTimeout(() => p.remove(), dur * 1000);
+  }
+  setInterval(spawnParticle, 600);
+
+  // Intersection observer for roast cards
+  const cards = document.querySelectorAll('.roast-card');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 120);
+      }
+    });
+  }, { threshold: 0.1 });
+  cards.forEach(c => obs.observe(c));
+
+  // Animate meter bars
+  const meters = document.querySelectorAll('.meter-fill');
+  const meterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const target = e.target.style.width;
+        e.target.style.width = '0';
+        setTimeout(() => { e.target.style.width = target; }, 200);
+        meterObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  meters.forEach(m => {
+    const w = m.style.width;
+    m.style.width = '0';
+    meterObs.observe(m);
+  });
+
+  // Counter animation (stays at 0, with dramatic tension)
+  const counter = document.getElementById('mainCounter');
+  let counting = true;
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting && counting) {
+        counting = false;
+        let v = 0;
+        let max = 15;
+        let step = 0;
+        const interval = setInterval(() => {
+          if (step < 30) {
+            v = Math.floor(Math.random() * max);
+            counter.textContent = v;
+            counter.style.color = '#fff';
+            step++;
+          } else {
+            clearInterval(interval);
+            // dramatic reveal: it's 0
+            let flicker = 0;
+            const fInterval = setInterval(() => {
+              counter.textContent = flicker % 2 === 0 ? '0' : '?';
+              counter.style.color = flicker % 2 === 0 ? 'var(--yellow)' : 'var(--red)';
+              flicker++;
+              if (flicker > 10) {
+                clearInterval(fInterval);
+                counter.textContent = '0';
+                counter.style.color = 'var(--yellow)';
+                counter.style.textShadow = '0 0 80px rgba(255,215,0,0.7)';
+              }
+            }, 120);
+          }
+        }, 60);
+      }
+    });
+  }, { threshold: 0.3 });
+  counterObs.observe(counter);
+
+  // Random shame quotes on click
+  const shames = [
+    "0 KILLS IS A RARE TALENT 🎓",
+    "HE PLAYS FOR THE ENEMY TEAM 🏆",
+    "EVEN MY GRANDMA SCORES MORE 👵",
+    "0/6/0 — AN ABSTRACT MASTERPIECE 🎨",
+    "THE REAL MVP... OF THE OPPONENTS 🥇",
+  ];
+  let si = 0;
+  document.body.addEventListener('click', (e) => {
+    const el = document.createElement('div');
+    el.style.cssText = `
+      position:fixed;
+      left:${e.clientX}px;
+      top:${e.clientY}px;
+      transform:translate(-50%,-50%);
+      font-family:'Bebas Neue',sans-serif;
+      font-size:1.2rem;
+      color:var(--yellow);
+      background:#000;
+      border:2px solid var(--red);
+      padding:0.5rem 1rem;
+      z-index:9999;
+      pointer-events:none;
+      white-space:nowrap;
+      animation:fadeIn 0.3s ease;
+      border-radius:2px;
+    `;
+    el.textContent = shames[si % shames.length];
+    si++;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 1800);
+  });
+</script>
+</body>
+</html>
